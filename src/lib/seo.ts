@@ -41,7 +41,7 @@ export function buildMetadata(input: MetaInput): Metadata {
     openGraph: {
       type,
       locale: site.locale,
-      siteName: site.legalName,
+      siteName: site.name,
       title: fullTitle,
       description,
       url: path,
@@ -73,7 +73,7 @@ export function organizationJsonLd() {
     "@id": ORG_ID,
     name: site.legalName,
     legalName: site.legalName,
-    alternateName: ["CCLC S.A.", "CCLC", "CCLC Cameroun"],
+    alternateName: ["CCLC S.A.", "CCLC SA", "CCLC", "CCLC Cameroun", "CCLC SA Cameroun"],
     url: site.url,
     logo: {
       "@type": "ImageObject",
@@ -120,8 +120,9 @@ export function websiteJsonLd() {
     "@type": "WebSite",
     "@id": WEBSITE_ID,
     url: site.url,
-    name: site.legalName,
-    alternateName: ["CCLC S.A.", site.slogan],
+    // Nom de site affiché par Google : court et identique à la marque.
+    name: site.name,
+    alternateName: ["CCLC SA", "CCLC", site.legalName],
     description: site.description,
     inLanguage: "fr",
     publisher: { "@id": ORG_ID },

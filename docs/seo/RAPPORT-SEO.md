@@ -82,6 +82,14 @@ Points déjà conformes : un seul H1 par page, hiérarchie de titres sans saut, 
 
 ---
 
+### Recherche de marque « CCLC SA »
+- Title de l'accueil : « CCLC SA | Projet de 100 000 logements sociaux au Cameroun ».
+- Description de l'accueil commençant par « CCLC SA (Cameroun Construction Logistique Consulting S.A.) ».
+- `Organization.alternateName` : CCLC S.A., CCLC SA, CCLC, CCLC Cameroun, CCLC SA Cameroun.
+- `WebSite.name` = « CCLC S.A. » (nom de site affiché par Google), `alternateName` : CCLC SA, CCLC, nom légal.
+- Mention visible naturelle : page À propos (« également écrite CCLC SA ») et pied de page.
+- Pour se placer sur cette requête, le plus déterminant reste hors du code : un nom de domaine contenant « cclc » (ex. `cclc-sa.cm` ou `cclcsa.cm`), la fiche Google Business Profile au nom « CCLC S.A. », des pages sociales officielles portant le même nom et renvoyant vers le site, et des articles de presse citant « CCLC SA » avec un lien.
+
 ## 4. Vérifications réalisées
 
 - Build de production sans erreur ; TypeScript sans erreur.

@@ -33,7 +33,8 @@ export default function AboutPage() {
             </Reveal>
             <Reveal delay={0.1} className="prose-institutional lg:col-span-7 lg:pt-12">
               <p>
-                CCLC S.A. — Cameroun Construction Logistique Consulting — est une société anonyme camerounaise. Elle réunit
+                CCLC S.A. (également écrite CCLC SA) — Cameroun Construction Logistique Consulting — est une société
+                anonyme camerounaise. Elle réunit
                 des compétences en construction de bâtiments, en logistique de chantier et de fourniture, ainsi qu’en
                 conseil et en ingénierie de projets.
               </p>

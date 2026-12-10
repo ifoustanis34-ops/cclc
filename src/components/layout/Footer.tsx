@@ -45,7 +45,7 @@ export function Footer() {
           <div className="lg:col-span-4">
             <Logo dark size={56} priority={false} />
             <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/60">
-              Fondée en {site.foundingYear}, {site.legalName} porte le projet présidentiel de construction de
+              Fondée en {site.foundingYear}, {site.legalName} (CCLC SA) porte le projet présidentiel de construction de
               100&nbsp;000 logements sociaux au Cameroun.
             </p>
             <p className="mt-6 font-display text-sm font-bold tracking-[0.12em] text-white/90 uppercase">
