@@ -1,0 +1,109 @@
+import type { MediaImage } from "./media";
+
+/**
+ * ACTUALITÉS ET ARTICLES (blog SEO)
+ * ---------------------------------------------------------------------------
+ * RÈGLE : aucune actualité fictive. N'ajouter que des contenus validés par CCLC S.A.
+ * Les articles « informatifs » (logement, financement…) doivent être originaux,
+ * sourcés et ne jamais présenter un projet comme une réalisation.
+ *
+ * Guide de rédaction et modèles : docs/seo/MODELES-ARTICLES.md
+ *
+ * Exemple d'article (à copier dans le tableau `news`) :
+ *
+ * {
+ *   slug: "acceder-a-la-propriete-au-cameroun",            // URL : /actualites/<slug> — minuscules, tirets, sans accents
+ *   category: "accession-propriete",                       // clé de `newsCategories`
+ *   title: "Accéder à la propriété au Cameroun : les étapes clés",   // H1 (≈ 50–70 caractères)
+ *   seoTitle: "Accéder à la propriété au Cameroun : étapes et conseils", // <title> (facultatif, ≤ 60 caractères)
+ *   description: "Résumé de 140 à 160 caractères pour Google.",         // meta description + chapeau
+ *   date: "2027-01-15", updated: "2027-01-20",           // AAAA-MM-JJ
+ *   author: { name: "Rédaction CCLC S.A.", role: "Service communication" },
+ *   image: { src: "/images/actualites/fichier.jpg", alt: "Description fidèle de la photo" }, // ou null
+ *   intro: "Introduction de 2 à 3 phrases qui répond directement à la question.",
+ *   body: [
+ *     { type: "h2", text: "Première partie" },
+ *     { type: "p", text: "Paragraphe…" },
+ *     { type: "h3", text: "Sous-partie" },
+ *     { type: "ul", items: ["Point 1", "Point 2"] },
+ *   ],
+ *   related: ["/notre-projet", "/nos-logements", "/financement"], // liens internes affichés en fin d'article
+ *   official: false,                                       // true = communication officielle de CCLC
+ * }
+ */
+
+export const newsCategories = {
+  "actualites-cclc": {
+    label: "Actualités CCLC",
+    description: "Communications officielles, avancées du programme et rencontres institutionnelles de CCLC S.A.",
+  },
+  "logements-sociaux": {
+    label: "Logements sociaux au Cameroun",
+    description: "Comprendre le logement social au Cameroun : enjeux, besoins et dispositifs.",
+  },
+  "immobilier-cameroun": {
+    label: "Immobilier au Cameroun",
+    description: "Repères sur le marché immobilier camerounais et l’acquisition d’un bien.",
+  },
+  "developpement-urbain": {
+    label: "Développement urbain",
+    description: "Urbanisation, aménagement et planification des villes camerounaises.",
+  },
+  "accession-propriete": {
+    label: "Accession à la propriété",
+    description: "Étapes, conseils et démarches pour devenir propriétaire au Cameroun.",
+  },
+  "financement-immobilier": {
+    label: "Financement immobilier",
+    description: "Crédit immobilier, location-vente et solutions de financement du logement au Cameroun.",
+  },
+  "construction-infrastructures": {
+    label: "Construction et infrastructures",
+    description: "Construction, viabilisation et infrastructures au service de l’habitat.",
+  },
+} as const;
+
+export type NewsCategoryKey = keyof typeof newsCategories;
+
+export type ArticleBlock =
+  | { type: "h2"; text: string }
+  | { type: "h3"; text: string }
+  | { type: "p"; text: string }
+  | { type: "ul"; items: string[] };
+
+export type NewsArticle = {
+  slug: string;
+  category: NewsCategoryKey;
+  title: string;
+  seoTitle?: string;
+  description: string;
+  date: string;
+  updated?: string;
+  author: { name: string; role?: string };
+  image: MediaImage | null;
+  intro: string;
+  body: ArticleBlock[];
+  related?: string[];
+  official?: boolean;
+};
+
+export const news: NewsArticle[] = [];
+
+export function getSortedNews() {
+  return [...news].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+export function getArticle(slug: string) {
+  return news.find((n) => n.slug === slug);
+}
+
+export function categoryPath(slug: NewsCategoryKey) {
+  return `/actualites/categorie/${slug}`;
+}
+
+/** Seules les catégories contenant au moins un article ont une page (pas de pages vides indexées). */
+export function getCategoriesWithArticles() {
+  return (Object.keys(newsCategories) as NewsCategoryKey[])
+    .filter((k) => news.some((n) => n.category === k))
+    .map((slug) => ({ slug, ...newsCategories[slug] }));
+}
