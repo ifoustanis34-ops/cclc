@@ -39,7 +39,7 @@ export function Hero() {
         </>
       )}
 
-      <Container className="grid items-center gap-16 lg:grid-cols-12">
+      <Container className="grid items-center gap-6 sm:gap-10 lg:grid-cols-12 lg:gap-16">
         <div className="animate-rise lg:col-span-7">
           <p className="eyebrow mb-8 flex items-center gap-3 text-gold-400">
             <span aria-hidden className="tricolor-rule w-10" />
@@ -73,13 +73,13 @@ export function Hero() {
         </div>
 
         {!panorama && (
-          <div aria-hidden className="relative hidden lg:col-span-5 lg:block">
-            <div className="animate-page-in relative mx-auto aspect-square w-full max-w-[520px] [animation-delay:200ms]">
+          <div aria-hidden className="relative order-first lg:order-none lg:col-span-5">
+            <div className="animate-page-in relative aspect-square w-full max-w-[230px] sm:max-w-[300px] lg:mx-auto lg:max-w-[520px] [animation-delay:200ms]">
               <RingsMotif className="absolute inset-0 h-full w-full opacity-40" />
-              <div className="absolute inset-[25%] rounded-full bg-forest-950/40 p-[6%] shadow-2xl shadow-black/40 ring-1 ring-white/15 backdrop-blur-sm">
-                <Image src={logo} alt="" className="h-full w-full rounded-full" sizes="220px" priority />
+              <div className="absolute inset-[17%] rounded-full sm:inset-[22%] lg:inset-[25%] bg-forest-950/40 p-[6%] shadow-2xl shadow-black/40 ring-1 ring-white/15 backdrop-blur-sm">
+                <Image src={logo} alt="" className="h-full w-full rounded-full" sizes="(min-width: 1024px) 220px, 160px" priority />
               </div>
-              <div className="absolute right-0 bottom-[6%] left-0 text-center">
+              <div className="absolute right-0 bottom-[6%] left-0 hidden text-center lg:block">
                 <p className="eyebrow text-[0.625rem] text-white/45">CCLC S.A. · Depuis {site.foundingYear}</p>
               </div>
             </div>
