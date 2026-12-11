@@ -21,7 +21,7 @@ export function ProjectIntro() {
                 des terrains, absence de viabilisation et financements inadaptés.
               </p>
               <p>
-                Le projet présidentiel de construction de 100&nbsp;000 logements sociaux, porté par CCLC S.A., propose une
+                Le projet présidentiel de construction de 100&nbsp;000 logements sociaux, porté par CCLC S.A. (Cameroun Construction Logistique Consulting S.A.), propose une
                 réponse globale : sécuriser le foncier, viabiliser les terrains, construire des logements adaptés aux
                 différents revenus et les livrer clés en main. Son déploiement est prévu notamment à Yaoundé.
               </p>

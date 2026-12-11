@@ -83,8 +83,8 @@ Points déjà conformes : un seul H1 par page, hiérarchie de titres sans saut, 
 ---
 
 ### Recherche de marque « CCLC SA »
-- Title de l'accueil : « CCLC SA | Projet de 100 000 logements sociaux au Cameroun ».
-- Description de l'accueil commençant par « CCLC SA (Cameroun Construction Logistique Consulting S.A.) ».
+- Title de l’accueil : « CCLC SA – Cameroun Construction Logistique Consulting S.A. ».
+- Description de l’accueil : « CCLC SA, c’est Cameroun Construction Logistique Consulting S.A., l’entreprise qui porte le projet présidentiel… ».
 - `Organization.alternateName` : CCLC S.A., CCLC SA, CCLC, CCLC Cameroun, CCLC SA Cameroun.
 - `WebSite.name` = « CCLC S.A. » (nom de site affiché par Google), `alternateName` : CCLC SA, CCLC, nom légal.
 - Mention visible naturelle : page À propos (« également écrite CCLC SA ») et pied de page.

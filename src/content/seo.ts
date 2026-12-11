@@ -27,9 +27,9 @@ export type PageSeo = {
 export const pageSeo = {
   home: {
     path: "/",
-    title: "CCLC SA | Projet de 100 000 logements sociaux au Cameroun",
+    title: "CCLC SA – Cameroun Construction Logistique Consulting S.A.",
     description:
-      "CCLC SA (Cameroun Construction Logistique Consulting S.A.) porte le projet de 100 000 logements sociaux au Cameroun : vision, gouvernance et financement.",
+      "CCLC SA, c’est Cameroun Construction Logistique Consulting S.A., l’entreprise qui porte le projet présidentiel de 100 000 logements sociaux au Cameroun.",
     intent: "Marque + programme : « CCLC SA », « CCLC S.A. », « CCLC Cameroun », « Un Camerounais un logement », « projet 100 000 logements Cameroun ».",
     keywords: ["CCLC SA", "CCLC S.A.", "CCLC Cameroun", "Cameroun Construction Logistique Consulting", "Un Camerounais un logement", "Projet 100 000 logements Cameroun"],
     schemaType: "WebPage",
