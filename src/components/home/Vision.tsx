@@ -1,11 +1,12 @@
 import { Briefcase, Building2, Globe, KeyRound, LandPlot, TrendingDown } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { ambitions } from "@/content/programme";
+import { ambitions, type AmbitionKey } from "@/content/programme";
+import type { Locale } from "@/i18n/config";
 import { Container, Section, SectionHeading } from "@/components/ui/primitives";
 import { Reveal, RevealGroup, RevealItem } from "@/components/ui/motion";
 import { RingsMotif } from "@/components/ui/RingsMotif";
 
-const icons: Record<(typeof ambitions)[number]["key"], LucideIcon> = {
+const icons: Record<AmbitionKey, LucideIcon> = {
   deficit: TrendingDown,
   propriete: KeyRound,
   infra: Building2,
@@ -14,7 +15,8 @@ const icons: Record<(typeof ambitions)[number]["key"], LucideIcon> = {
   urbain: LandPlot,
 };
 
-export function Vision() {
+export function Vision({ locale }: { locale: Locale }) {
+  const en = locale === "en";
   return (
     <Section tone="forest" className="isolate overflow-hidden" aria-labelledby="vision-title">
       <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
@@ -24,13 +26,17 @@ export function Vision() {
           <Reveal className="lg:col-span-5">
             <SectionHeading
               dark
-              eyebrow="Vision et ambition"
-              title={<span id="vision-title">Un programme structurant pour l’avenir du Cameroun</span>}
-              intro="Au-delà de la construction de logements, le programme vise à transformer durablement les conditions d’habitat et à accompagner le développement des villes camerounaises."
+              eyebrow={en ? "Vision and ambition" : "Vision et ambition"}
+              title={<span id="vision-title">{en ? "A transformative programme for Cameroon’s future" : "Un programme structurant pour l’avenir du Cameroun"}</span>}
+              intro={
+                en
+                  ? "Beyond building homes, the programme aims to bring lasting change to living conditions and to support the development of Cameroonian cities."
+                  : "Au-delà de la construction de logements, le programme vise à transformer durablement les conditions d’habitat et à accompagner le développement des villes camerounaises."
+              }
             />
           </Reveal>
           <RevealGroup className="grid gap-px overflow-hidden rounded-sm bg-white/10 sm:grid-cols-2 lg:col-span-7">
-            {ambitions.map((a) => {
+            {ambitions[locale].map((a) => {
               const Icon = icons[a.key];
               return (
                 <RevealItem key={a.key} className="bg-forest-900 p-8 transition-colors duration-500 hover:bg-forest-800">

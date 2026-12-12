@@ -4,12 +4,62 @@ import Link from "next/link";
 import { useRef, useState, type FormEvent } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { CircleAlert, CircleCheck, LoaderCircle, Send } from "lucide-react";
-import { contactSchema, contactSubjects, fieldErrors, type ContactField } from "@/lib/contact-schema";
+import { contactSubjectLabels, contactSubjects, fieldErrors, makeContactSchema, type ContactField } from "@/lib/contact-schema";
+import { localePath, type Locale, type Localized } from "@/i18n/config";
 import { WhatsAppButton } from "@/components/ui/whatsapp";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 type Status = "idle" | "submitting" | "success" | "error";
+
+const copy: Localized<Record<string, string>> = {
+  fr: {
+    genericError: "Une erreur est survenue. Veuillez réessayer.",
+    network: "Connexion impossible. Vérifiez votre connexion Internet et réessayez.",
+    successTitle: "Votre message a bien été transmis",
+    successText:
+      "Nous vous remercions de l’intérêt que vous portez au programme. Votre demande sera étudiée par les équipes de CCLC S.A., qui reviendront vers vous dans les meilleurs délais.",
+    another: "Envoyer un autre message",
+    requiredBefore: "Les champs marqués d’un",
+    requiredAfter: "sont obligatoires.",
+    fullName: "Nom et prénom",
+    phone: "Numéro de téléphone",
+    phoneHint: "Ex. : +237 6XX XX XX XX",
+    email: "Adresse e-mail",
+    subject: "Objet de la demande",
+    choose: "Sélectionnez un objet",
+    message: "Message",
+    messageHint: "20 caractères minimum, 3 000 maximum.",
+    honeypot: "Ne pas remplir ce champ",
+    consentBefore: "J’accepte que mes données soient utilisées par CCLC S.A. pour répondre à ma demande, conformément à la",
+    consentLink: "politique de confidentialité",
+    sending: "Envoi en cours…",
+    send: "Envoyer le message",
+  },
+  en: {
+    genericError: "An error occurred. Please try again.",
+    network: "Unable to connect. Please check your Internet connection and try again.",
+    successTitle: "Your message has been sent",
+    successText:
+      "Thank you for your interest in the programme. Your request will be reviewed by the CCLC S.A. team, who will get back to you as soon as possible.",
+    another: "Send another message",
+    requiredBefore: "Fields marked with an",
+    requiredAfter: "are required.",
+    fullName: "Full name",
+    phone: "Phone number",
+    phoneHint: "E.g. +237 6XX XX XX XX",
+    email: "E-mail address",
+    subject: "Subject",
+    choose: "Select a subject",
+    message: "Message",
+    messageHint: "Minimum 20 characters, maximum 3,000.",
+    honeypot: "Do not fill in this field",
+    consentBefore: "I agree that CCLC S.A. may use my data to respond to my request, in accordance with the",
+    consentLink: "privacy policy",
+    sending: "Sending…",
+    send: "Send message",
+  },
+};
 
 const inputClass =
   "block w-full rounded-sm border bg-white px-4 py-3.5 text-[0.9375rem] text-ink placeholder:text-muted/60 transition-colors focus:border-forest-600 focus:ring-2 focus:ring-forest-600/15 focus:outline-none";
@@ -48,7 +98,9 @@ function Field({
   );
 }
 
-export function ContactForm() {
+export function ContactForm({ locale }: { locale: Locale }) {
+  const t = copy[locale];
+  const schema = makeContactSchema(locale);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Partial<Record<ContactField, string>>>({});
   const [serverError, setServerError] = useState<string | null>(null);
@@ -83,7 +135,7 @@ export function ContactForm() {
       consent: fd.get("consent") === "on",
     };
 
-    const parsed = contactSchema.safeParse(values);
+    const parsed = schema.safeParse(values);
     if (!parsed.success) {
       const errs = fieldErrors(parsed.error);
       setErrors(errs);
@@ -95,10 +147,10 @@ export function ContactForm() {
     setStatus("submitting");
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`/api/contact?lang=${locale}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...parsed.data, website: String(fd.get("website") ?? ""), startedAt: startedAt.current }),
+        body: JSON.stringify({ ...parsed.data, website: String(fd.get("website") ?? ""), startedAt: startedAt.current, locale }),
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: typeof errors };
       if (res.ok && data.ok) {
@@ -108,10 +160,10 @@ export function ContactForm() {
         return;
       }
       if (data.fields) setErrors(data.fields);
-      setServerError(data.error ?? "Une erreur est survenue. Veuillez réessayer.");
+      setServerError(data.error ?? t.genericError);
       setStatus("error");
     } catch {
-      setServerError("Connexion impossible. Vérifiez votre connexion Internet et réessayez.");
+      setServerError(t.network);
       setStatus("error");
     }
   }
@@ -131,11 +183,8 @@ export function ContactForm() {
             className="rounded-sm border border-forest-600/30 bg-forest-50 p-8 outline-none sm:p-10"
           >
             <CircleCheck aria-hidden className="size-10 text-forest-600" strokeWidth={1.5} />
-            <h3 className="mt-5 text-2xl font-bold">Votre message a bien été transmis</h3>
-            <p className="mt-3 leading-relaxed text-ink-soft">
-              Nous vous remercions de l’intérêt que vous portez au programme. Votre demande sera étudiée par les équipes de
-              CCLC S.A., qui reviendront vers vous dans les meilleurs délais.
-            </p>
+            <h3 className="mt-5 text-2xl font-bold">{t.successTitle}</h3>
+            <p className="mt-3 leading-relaxed text-ink-soft">{t.successText}</p>
             <button
               type="button"
               onClick={() => {
@@ -144,7 +193,7 @@ export function ContactForm() {
               }}
               className="mt-8 text-xs font-bold tracking-[0.1em] text-forest-700 uppercase underline-offset-4 hover:underline"
             >
-              Envoyer un autre message
+              {t.another}
             </button>
           </m.div>
         ) : (
@@ -159,11 +208,11 @@ export function ContactForm() {
             aria-describedby="form-required-note"
           >
             <p id="form-required-note" className="text-xs text-muted">
-              Les champs marqués d’un <span className="text-brand-red">*</span> sont obligatoires.
+              {t.requiredBefore} <span className="text-brand-red">*</span> {t.requiredAfter}
             </p>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <Field id="fullName" label="Nom et prénom" error={errors.fullName}>
+              <Field id="fullName" label={t.fullName} error={errors.fullName}>
                 <input
                   id="fullName"
                   name="fullName"
@@ -175,7 +224,7 @@ export function ContactForm() {
                   {...aria("fullName")}
                 />
               </Field>
-              <Field id="phone" label="Numéro de téléphone" error={errors.phone} hint="Ex. : +237 6XX XX XX XX">
+              <Field id="phone" label={t.phone} error={errors.phone} hint={t.phoneHint}>
                 <input
                   id="phone"
                   name="phone"
@@ -191,7 +240,7 @@ export function ContactForm() {
             </div>
 
             <div className="grid gap-6 sm:grid-cols-2">
-              <Field id="email" label="Adresse e-mail" error={errors.email}>
+              <Field id="email" label={t.email} error={errors.email}>
                 <input
                   id="email"
                   name="email"
@@ -203,7 +252,7 @@ export function ContactForm() {
                   {...aria("email")}
                 />
               </Field>
-              <Field id="subject" label="Objet de la demande" error={errors.subject}>
+              <Field id="subject" label={t.subject} error={errors.subject}>
                 <select
                   id="subject"
                   name="subject"
@@ -217,18 +266,18 @@ export function ContactForm() {
                   {...aria("subject")}
                 >
                   <option value="" disabled>
-                    Sélectionnez un objet
+                    {t.choose}
                   </option>
                   {contactSubjects.map((s) => (
                     <option key={s} value={s}>
-                      {s}
+                      {contactSubjectLabels[locale][s]}
                     </option>
                   ))}
                 </select>
               </Field>
             </div>
 
-            <Field id="message" label="Message" error={errors.message} hint="20 caractères minimum, 3 000 maximum.">
+            <Field id="message" label={t.message} error={errors.message} hint={t.messageHint}>
               <textarea
                 id="message"
                 name="message"
@@ -242,7 +291,7 @@ export function ContactForm() {
 
             {/* Pot de miel anti-robot : invisible pour les humains */}
             <div aria-hidden className="absolute -left-[9999px] h-px w-px overflow-hidden">
-              <label htmlFor="website">Ne pas remplir ce champ</label>
+              <label htmlFor="website">{t.honeypot}</label>
               <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
             </div>
 
@@ -257,9 +306,12 @@ export function ContactForm() {
                   aria-describedby={errors.consent ? "consent-error" : undefined}
                 />
                 <span>
-                  J’accepte que mes données soient utilisées par CCLC S.A. pour répondre à ma demande, conformément à la{" "}
-                  <Link href="/politique-de-confidentialite" className="font-semibold text-forest-700 underline underline-offset-2">
-                    politique de confidentialité
+                  {t.consentBefore}{" "}
+                  <Link
+                    href={localePath(locale, "/politique-de-confidentialite")}
+                    className="font-semibold text-forest-700 underline underline-offset-2"
+                  >
+                    {t.consentLink}
                   </Link>
                   . <span aria-hidden className="text-brand-red">*</span>
                 </span>
@@ -279,7 +331,7 @@ export function ContactForm() {
                     <CircleAlert aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-red" />
                     {serverError}
                   </p>
-                  <WhatsAppButton label="WhatsApp" className="shrink-0 px-4! py-2.5!" />
+                  <WhatsAppButton locale={locale} label="WhatsApp" className="shrink-0 px-4! py-2.5!" />
                 </div>
               )}
             </div>
@@ -292,11 +344,11 @@ export function ContactForm() {
               {status === "submitting" ? (
                 <>
                   <LoaderCircle aria-hidden className="size-4 animate-spin" />
-                  Envoi en cours…
+                  {t.sending}
                 </>
               ) : (
                 <>
-                  Envoyer le message
+                  {t.send}
                   <Send aria-hidden className="size-4 transition-transform group-hover:translate-x-0.5" />
                 </>
               )}

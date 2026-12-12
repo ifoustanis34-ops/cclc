@@ -3,9 +3,9 @@ import { site } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — ${site.slogan}`,
+    name: `${site.name} — ${site.slogan.fr}`,
     short_name: site.shortName,
-    description: site.description,
+    description: site.description.fr,
     start_url: "/",
     display: "standalone",
     background_color: "#fbfaf6",

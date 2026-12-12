@@ -4,6 +4,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { useEffect, useState } from "react";
 import { GA_ID, OPEN_CONSENT_EVENT, readConsent, storeConsent, track, type Consent } from "@/lib/analytics";
+import { localePath, type Locale } from "@/i18n/config";
 
 const DOWNLOAD_EXT = /\.(pdf|docx?|xlsx?|pptx?|zip)$/i;
 
@@ -11,7 +12,8 @@ const DOWNLOAD_EXT = /\.(pdf|docx?|xlsx?|pptx?|zip)$/i;
  * Bandeau de consentement + chargement conditionnel de GA4 + suivi des actions clés.
  * Ne rend rien si NEXT_PUBLIC_GA_ID n'est pas configuré.
  */
-export function Analytics() {
+export function Analytics({ locale }: { locale: Locale }) {
+  const en = locale === "en";
   const [consent, setConsent] = useState<Consent | null>(null);
   const [bannerOpen, setBannerOpen] = useState(false);
 
@@ -83,13 +85,14 @@ gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true,allow_google_s
         >
           <span aria-hidden className="tricolor-rule absolute inset-x-0 top-0 w-full" />
           <p id="consent-title" className="font-display text-sm font-bold text-ink">
-            Mesure d’audience
+            {en ? "Audience measurement" : "Mesure d’audience"}
           </p>
           <p className="mt-2 text-xs leading-relaxed text-muted">
-            Avec votre accord, nous utilisons Google Analytics pour mesurer la fréquentation du site et améliorer nos
-            contenus. Aucune donnée n’est utilisée à des fins publicitaires.{" "}
-            <Link href="/politique-de-confidentialite" className="font-semibold text-forest-700 underline">
-              En savoir plus
+            {en
+              ? "With your consent, we use Google Analytics to measure website traffic and improve our content. No data is used for advertising purposes."
+              : "Avec votre accord, nous utilisons Google Analytics pour mesurer la fréquentation du site et améliorer nos contenus. Aucune donnée n’est utilisée à des fins publicitaires."}{" "}
+            <Link href={localePath(locale, "/politique-de-confidentialite")} className="font-semibold text-forest-700 underline">
+              {en ? "Learn more" : "En savoir plus"}
             </Link>
           </p>
           <div className="mt-4 flex gap-2">
@@ -98,14 +101,14 @@ gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true,allow_google_s
               onClick={() => choose("granted")}
               className="flex-1 rounded-sm bg-forest-700 px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-white uppercase hover:bg-forest-800"
             >
-              Accepter
+              {en ? "Accept" : "Accepter"}
             </button>
             <button
               type="button"
               onClick={() => choose("denied")}
               className="flex-1 rounded-sm border border-line-strong px-4 py-2.5 text-xs font-bold tracking-[0.08em] text-ink uppercase hover:bg-sand"
             >
-              Refuser
+              {en ? "Decline" : "Refuser"}
             </button>
           </div>
         </div>
@@ -115,7 +118,7 @@ gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true,allow_google_s
 }
 
 /** Lien « Gestion des cookies » du pied de page (affiché uniquement si GA4 est configuré). */
-export function ConsentSettingsLink({ className }: { className?: string }) {
+export function ConsentSettingsLink({ locale, className }: { locale: Locale; className?: string }) {
   if (!GA_ID) return null;
   return (
     <button
@@ -123,7 +126,7 @@ export function ConsentSettingsLink({ className }: { className?: string }) {
       className={className}
       onClick={() => window.dispatchEvent(new Event(OPEN_CONSENT_EVENT))}
     >
-      Gestion des cookies
+      {locale === "en" ? "Cookie settings" : "Gestion des cookies"}
     </button>
   );
 }

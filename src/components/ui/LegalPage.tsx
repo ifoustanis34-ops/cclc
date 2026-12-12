@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Container, Section } from "./primitives";
+import type { Locale } from "@/i18n/config";
 
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -10,15 +11,17 @@ export function LegalSection({ title, children }: { title: string; children: Rea
   );
 }
 
-export function Pending({ children = "À compléter" }: { children?: ReactNode }) {
+export function Pending({ locale = "fr", children = locale === "en" ? "To be completed" : "À compléter" }: { locale?: Locale; children?: ReactNode }) {
   return <span className="rounded-sm bg-gold-100 px-1.5 py-0.5 text-sm font-medium text-ink">{children}</span>;
 }
 
-export function LegalBody({ children, updated }: { children: ReactNode; updated: string }) {
+export function LegalBody({ children, updated, locale }: { children: ReactNode; updated: string; locale: Locale }) {
   return (
     <Section tone="paper">
       <Container className="max-w-3xl!">
-        <p className="mb-12 text-sm text-muted">Dernière mise à jour : {updated}</p>
+        <p className="mb-12 text-sm text-muted">
+          {locale === "en" ? "Last updated:" : "Dernière mise à jour :"} {updated}
+        </p>
         {children}
       </Container>
     </Section>

@@ -59,12 +59,15 @@ export function Counter({
   value,
   from = 0,
   grouped = false,
+  locale = "fr",
   duration = 2,
   className,
 }: {
   value: number;
   from?: number;
   grouped?: boolean;
+  /** Séparateur de milliers : espace insécable (fr) ou virgule (en). */
+  locale?: "fr" | "en";
   duration?: number;
   className?: string;
 }) {
@@ -72,7 +75,9 @@ export function Counter({
   const inView = useInView(ref, { once: true, margin: "0px 0px -40px 0px" });
   const reduce = useReducedMotion();
   const format = (n: number) =>
-    grouped ? new Intl.NumberFormat("fr-FR").format(Math.round(n)).replace(/ /g, " ") : String(Math.round(n));
+    grouped
+      ? new Intl.NumberFormat(locale === "en" ? "en-GB" : "fr-FR").format(Math.round(n)).replace(/\s/g, "\u00a0")
+      : String(Math.round(n));
   const [display, setDisplay] = useState(() => format(value));
 
   useEffect(() => {

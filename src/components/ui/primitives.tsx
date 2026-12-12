@@ -3,6 +3,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/cn";
 import { statusLabels, type InfoStatus } from "@/content/status";
+import type { Locale } from "@/i18n/config";
 
 /* Conteneur ---------------------------------------------------------------- */
 export function Container({ className, ...props }: ComponentProps<"div">) {
@@ -117,7 +118,17 @@ export function ButtonLink({
 }
 
 /* Badge de statut ---------------------------------------------------------- */
-export function StatusBadge({ status, dark = false, className }: { status: InfoStatus; dark?: boolean; className?: string }) {
+export function StatusBadge({
+  status,
+  locale,
+  dark = false,
+  className,
+}: {
+  status: InfoStatus;
+  locale: Locale;
+  dark?: boolean;
+  className?: string;
+}) {
   const realised = status === "realise";
   return (
     <span
@@ -135,7 +146,7 @@ export function StatusBadge({ status, dark = false, className }: { status: InfoS
         aria-hidden
         className={cn("size-1.5 rounded-full", realised ? "bg-brand-green" : dark ? "bg-gold-400" : "bg-gold-500")}
       />
-      {statusLabels[status]}
+      {statusLabels[locale][status]}
     </span>
   );
 }

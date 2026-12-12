@@ -2,18 +2,21 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
 import logo from "../../../public/brand/cclc-logo.png";
+import { localePath, type Locale } from "@/i18n/config";
 
 /**
  * Logo officiel CCLC — utilisé tel quel (forme et couleurs d'origine).
  * Seul le fond blanc extérieur au disque est rendu transparent.
  */
 export function Logo({
+  locale,
   dark = false,
   size = 44,
   withWordmark = true,
   priority = true,
   className,
 }: {
+  locale: Locale;
   dark?: boolean;
   size?: number;
   withWordmark?: boolean;
@@ -22,12 +25,16 @@ export function Logo({
   className?: string;
 }) {
   return (
-    <Link href="/" aria-label="CCLC S.A. — retour à l’accueil" className={cn("flex items-center gap-3", className)}>
+    <Link
+      href={localePath(locale, "/")}
+      aria-label={locale === "en" ? "CCLC S.A. — back to home page" : "CCLC S.A. — retour à l’accueil"}
+      className={cn("flex items-center gap-3", className)}
+    >
       <span
         className={cn("relative shrink-0 rounded-full", dark ? "ring-1 ring-white/20" : "ring-1 ring-black/5")}
         style={{ width: size, height: size }}
       >
-        <Image src={logo} alt="Logo officiel de CCLC S.A." width={size} height={size} priority={priority} className="rounded-full" />
+        <Image src={logo} alt={locale === "en" ? "Official logo of CCLC S.A." : "Logo officiel de CCLC S.A."} width={size} height={size} priority={priority} className="rounded-full" />
       </span>
       {withWordmark && (
         <span className="flex flex-col leading-none">

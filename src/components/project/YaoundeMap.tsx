@@ -4,15 +4,19 @@
  * aucune coordonnée n'est inventée. Elle sera remplacée par la carte officielle des sites
  * (voir media.officialSitesMap).
  */
-export function YaoundeMap({ className }: { className?: string }) {
+import type { Locale } from "@/i18n/config";
+
+export function YaoundeMap({ locale, className }: { locale: Locale; className?: string }) {
+  const en = locale === "en";
   return (
     <figure className={className}>
       <div className="relative overflow-hidden rounded-sm border border-white/10 bg-forest-950">
         <svg viewBox="0 0 640 480" role="img" aria-labelledby="map-title map-desc" className="block h-auto w-full">
-          <title id="map-title">Représentation illustrative de Yaoundé</title>
+          <title id="map-title">{en ? "Illustrative representation of Yaoundé" : "Représentation illustrative de Yaoundé"}</title>
           <desc id="map-desc">
-            Schéma décoratif centré sur Yaoundé. Il ne figure pas l’emplacement des terrains du projet, qui sera précisé
-            par la carte officielle.
+            {en
+              ? "Decorative diagram centred on Yaoundé. It does not show the location of the project’s land, which will be specified on the official map."
+              : "Schéma décoratif centré sur Yaoundé. Il ne figure pas l’emplacement des terrains du projet, qui sera précisé par la carte officielle."}
           </desc>
           <defs>
             <pattern id="map-grid" width="32" height="32" patternUnits="userSpaceOnUse">
@@ -66,11 +70,13 @@ export function YaoundeMap({ className }: { className?: string }) {
           </g>
         </svg>
         <span className="absolute top-4 left-4 rounded-sm bg-white/10 px-2.5 py-1 text-[0.625rem] font-semibold tracking-[0.14em] text-white/75 uppercase backdrop-blur">
-          Illustration non contractuelle
+          {en ? "Non-binding illustration" : "Illustration non contractuelle"}
         </span>
       </div>
       <figcaption className="mt-3 text-xs leading-relaxed text-white/55">
-        Représentation schématique. La localisation des terrains du projet sera présentée sur la carte officielle des sites.
+        {en
+          ? "Schematic representation. The location of the project’s land will be shown on the official site map."
+          : "Représentation schématique. La localisation des terrains du projet sera présentée sur la carte officielle des sites."}
       </figcaption>
     </figure>
   );

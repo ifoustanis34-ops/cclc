@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Plus } from "lucide-react";
 import { JsonLd } from "./primitives";
 import { faqJsonLd } from "@/lib/seo";
+import { localePath, type Locale } from "@/i18n/config";
 
 export type FaqItem = { question: string; answer: string; link?: { href: string; label: string } };
 
@@ -9,7 +10,7 @@ export type FaqItem = { question: string; answer: string; link?: { href: string;
  * Questions fréquentes, rendues côté serveur (<details>) : le contenu est lisible
  * par les robots même replié, et accompagné du balisage FAQPage.
  */
-export function Faq({ items }: { items: FaqItem[] }) {
+export function Faq({ items, locale }: { items: FaqItem[]; locale: Locale }) {
   return (
     <>
       <JsonLd data={faqJsonLd(items)} />
@@ -26,7 +27,7 @@ export function Faq({ items }: { items: FaqItem[] }) {
             <div className="pb-6 text-[0.9375rem] leading-relaxed text-ink-soft">
               <p>{f.answer}</p>
               {f.link && (
-                <Link href={f.link.href} className="mt-3 inline-block text-sm font-semibold text-forest-700 underline underline-offset-4">
+                <Link href={localePath(locale, f.link.href)} className="mt-3 inline-block text-sm font-semibold text-forest-700 underline underline-offset-4">
                   {f.link.label}
                 </Link>
               )}

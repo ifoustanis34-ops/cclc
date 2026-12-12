@@ -2,12 +2,17 @@ import { ButtonLink, Container } from "@/components/ui/primitives";
 import { WhatsAppButton } from "@/components/ui/whatsapp";
 import { Reveal } from "@/components/ui/motion";
 import { RingsMotif } from "@/components/ui/RingsMotif";
+import { localePath, type Locale } from "@/i18n/config";
 
 export function CtaBand({
-  title = "Vous souhaitez en savoir plus sur le programme ?",
-  text = "Particuliers, fonctionnaires, membres de la diaspora, institutions ou investisseurs : nos équipes sont à votre écoute.",
+  locale,
+  title = locale === "en" ? "Would you like to know more about the programme?" : "Vous souhaitez en savoir plus sur le programme ?",
+  text = locale === "en"
+    ? "Individuals, civil servants, members of the diaspora, institutions or investors: our team is here to help."
+    : "Particuliers, fonctionnaires, membres de la diaspora, institutions ou investisseurs : nos équipes sont à votre écoute.",
   whatsappMessage,
 }: {
+  locale: Locale;
   title?: string;
   text?: string;
   whatsappMessage?: string;
@@ -24,10 +29,10 @@ export function CtaBand({
             <p className="mt-4 text-base leading-relaxed text-white/70">{text}</p>
           </div>
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-            <ButtonLink href="/contact" variant="light" arrow>
-              Nous contacter
+            <ButtonLink href={localePath(locale, "/contact")} variant="light" arrow>
+              {locale === "en" ? "Contact us" : "Nous contacter"}
             </ButtonLink>
-            <WhatsAppButton variant="ghost-light" label="WhatsApp" message={whatsappMessage} />
+            <WhatsAppButton locale={locale} variant="ghost-light" label="WhatsApp" message={whatsappMessage} />
           </div>
         </Reveal>
       </Container>

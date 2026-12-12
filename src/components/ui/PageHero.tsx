@@ -4,15 +4,18 @@ import { ChevronRight } from "lucide-react";
 import { Container, JsonLd } from "./primitives";
 import { RingsMotif } from "./RingsMotif";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { localePath, type Locale } from "@/i18n/config";
 
 /** En-tête des pages intérieures : fond vert profond, fil d'Ariane, titre. */
 export function PageHero({
+  locale,
   eyebrow,
   title,
   intro,
   breadcrumb,
   children,
 }: {
+  locale: Locale;
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
@@ -21,7 +24,7 @@ export function PageHero({
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-forest-900 pt-36 pb-20 text-white sm:pt-44 sm:pb-24">
-      <JsonLd data={breadcrumbJsonLd(breadcrumb)} />
+      <JsonLd data={breadcrumbJsonLd(locale, breadcrumb)} />
       <div aria-hidden className="blueprint-grid absolute inset-0 -z-10" />
       <div
         aria-hidden
@@ -30,11 +33,11 @@ export function PageHero({
       <RingsMotif className="absolute top-1/2 -right-40 -z-10 hidden w-[620px] -translate-y-1/2 opacity-[0.12] lg:block" />
 
       <Container>
-        <nav aria-label="Fil d’Ariane" className="mb-10">
+        <nav aria-label={locale === "en" ? "Breadcrumb" : "Fil d’Ariane"} className="mb-10">
           <ol className="flex flex-wrap items-center gap-1.5 text-xs text-white/55">
             <li>
-              <Link href="/" className="hover:text-white">
-                Accueil
+              <Link href={localePath(locale, "/")} className="hover:text-white">
+                {locale === "en" ? "Home" : "Accueil"}
               </Link>
             </li>
             {breadcrumb.map((b, i) => (
@@ -45,7 +48,7 @@ export function PageHero({
                     {b.name}
                   </span>
                 ) : (
-                  <Link href={b.path} className="hover:text-white">
+                  <Link href={localePath(locale, b.path)} className="hover:text-white">
                     {b.name}
                   </Link>
                 )}

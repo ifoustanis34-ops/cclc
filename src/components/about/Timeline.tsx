@@ -2,21 +2,23 @@ import { milestones } from "@/content/history";
 import { Notice } from "@/components/ui/primitives";
 import { Reveal } from "@/components/ui/motion";
 import { cn } from "@/lib/cn";
+import type { Locale } from "@/i18n/config";
 
-export function Timeline() {
+export function Timeline({ locale }: { locale: Locale }) {
+  const items = milestones[locale];
   return (
     <ol className="relative">
       {/* Axe vertical */}
       <span aria-hidden className="absolute top-2 bottom-2 left-[7px] w-px bg-line-strong md:left-1/2 md:-translate-x-px" />
-      {milestones.map((m, i) => {
+      {items.map((m, i) => {
         const right = i % 2 === 1;
         return (
-          <li key={m.period} className="relative pb-16 pl-10 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
+          <li key={m.id} className="relative pb-16 pl-10 last:pb-0 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
             <span
               aria-hidden
               className={cn(
                 "absolute top-1.5 left-0 size-[15px] rounded-full border-[3px] border-paper ring-1 md:left-1/2 md:-translate-x-1/2",
-                i === milestones.length - 1 ? "bg-brand-green ring-brand-green" : "bg-forest-700 ring-forest-700/40",
+                i === items.length - 1 ? "bg-brand-green ring-brand-green" : "bg-forest-700 ring-forest-700/40",
               )}
             />
             <Reveal className={cn(right ? "md:col-start-2" : "md:col-start-1 md:text-right")}>

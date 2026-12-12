@@ -91,6 +91,24 @@ Emplacements disponibles : photo panoramique du hero, visuel du programme, photo
 ### Publier une actualité
 Ajouter un objet dans le tableau `news` de `src/content/news.ts`, puis reconstruire le site. La page `/actualites/<slug>`, la page de rubrique `/actualites/categorie/<rubrique>`, le sitemap et les données structurées `Article`/`NewsArticle` sont générés automatiquement. Modèles et liste de contrôle : [docs/seo/MODELES-ARTICLES.md](docs/seo/MODELES-ARTICLES.md).
 
+## 5 bis. Version bilingue (français / anglais)
+
+- Français à la racine (`/contact`), anglais sous `/en` (`/en/contact`) ; les slugs restent en français.
+- Toutes les pages sont sous `src/app/[lang]/`. Le proxy (`src/proxy.ts`) réécrit `/x` vers `/fr/x` et redirige `/fr/x` (301) vers `/x`.
+- Les textes sont des objets `{ fr, en }` (type `Localized`) dans `src/content/*` ou en tête de chaque page.
+- Les liens internes sont écrits en chemin français et localisés avec `localePath(locale, chemin)`.
+- Balises hreflang et sitemap bilingue générés automatiquement (`src/lib/seo.ts`, `src/app/sitemap.ts`).
+- Toute modification de texte doit être faite dans les deux langues.
+
+## 5 ter. Rubriques institutionnelles (documents, partenaires, réalisations, architecture, vision)
+
+- Données : `src/content/institutional.ts` (partenaires, réalisations, plans, vidéo, documents légaux).
+- Fichiers : `public/images/{partenaires,realisations,architecture,vision,documents}/`, `public/videos/`, `public/documents/legaux/`.
+- Documents légaux : pages 13, 14, 15-16 et 18 du press-book, extraites sans modification (la page 17, qui contient
+  les dates et lieux de naissance des actionnaires, n'est volontairement pas publiée).
+- Pour ajouter un logo partenaire : déposer le fichier dans `public/images/partenaires/`, l'importer et l'ajouter à `partners`.
+- Composants : visionneuse avec zoom (`components/media/Lightbox.tsx`), galerie, lecteur vidéo, bandeau de logos (CSS).
+
 ## 6. Identité visuelle
 
 - **Logo** : `public/brand/cclc-logo.jpg` (original) et `cclc-logo.png` (même logo, seul le fond blanc extérieur au disque est rendu transparent). Favicons dans `src/app/`.

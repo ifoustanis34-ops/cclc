@@ -2,6 +2,7 @@ import type { SVGProps } from "react";
 import { cn } from "@/lib/cn";
 import { site, whatsappUrl } from "@/content/site";
 import { buttonClass } from "./primitives";
+import type { Locale } from "@/i18n/config";
 
 /** Pictogramme WhatsApp (glyphe officiel simplifié). */
 export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
@@ -15,11 +16,13 @@ export function WhatsAppIcon(props: SVGProps<SVGSVGElement>) {
 
 /** Bouton WhatsApp intégré dans les sections stratégiques. */
 export function WhatsAppButton({
-  label = "Échanger sur WhatsApp",
+  locale,
+  label = locale === "en" ? "Chat on WhatsApp" : "Échanger sur WhatsApp",
   message,
   variant = "secondary",
   className,
 }: {
+  locale: Locale;
   label?: string;
   message?: string;
   variant?: "secondary" | "ghost-light" | "primary" | "light";
@@ -27,11 +30,11 @@ export function WhatsAppButton({
 }) {
   return (
     <a
-      href={whatsappUrl(message)}
+      href={whatsappUrl(locale, message)}
       target="_blank"
       rel="noopener noreferrer"
       className={buttonClass(variant, className)}
-      aria-label={`${label} (ouvre WhatsApp dans un nouvel onglet)`}
+      aria-label={`${label} (${locale === "en" ? "opens WhatsApp in a new tab" : "ouvre WhatsApp dans un nouvel onglet"})`}
     >
       <WhatsAppIcon className="size-[18px]" />
       {label}
@@ -39,10 +42,10 @@ export function WhatsAppButton({
   );
 }
 
-export function WhatsAppNumber({ className }: { className?: string }) {
+export function WhatsAppNumber({ locale, className }: { locale: Locale; className?: string }) {
   return (
     <a
-      href={whatsappUrl()}
+      href={whatsappUrl(locale)}
       target="_blank"
       rel="noopener noreferrer"
       className={cn("inline-flex items-center gap-2 font-semibold hover:underline", className)}

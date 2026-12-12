@@ -3,13 +3,16 @@ import { ArrowUpRight } from "lucide-react";
 import type { InternalLink } from "@/content/links";
 import { Container } from "./primitives";
 import { cn } from "@/lib/cn";
+import { localePath, type Locale } from "@/i18n/config";
 
 /** Bloc « Pour aller plus loin » : maillage interne contextuel entre les pages. */
 export function RelatedLinks({
+  locale,
   items,
-  title = "Pour aller plus loin",
+  title = locale === "en" ? "Find out more" : "Pour aller plus loin",
   tone = "paper",
 }: {
+  locale: Locale;
   items: InternalLink[];
   title?: string;
   tone?: "paper" | "white" | "sand";
@@ -28,7 +31,7 @@ export function RelatedLinks({
           {items.map((l) => (
             <li key={l.href}>
               <Link
-                href={l.href}
+                href={localePath(locale, l.href)}
                 className="group flex h-full flex-col rounded-sm border border-line bg-white p-6 transition-colors hover:border-forest-600"
               >
                 <span className="flex items-start justify-between gap-4 font-display text-base font-bold text-ink group-hover:text-forest-700">

@@ -3,8 +3,20 @@ import { ArrowRight } from "lucide-react";
 import { leaderFullName, type Leader } from "@/content/leaders";
 import { PhotoSlot } from "@/components/ui/PhotoSlot";
 import { cn } from "@/lib/cn";
+import type { Locale } from "@/i18n/config";
 
-export function LeaderCard({ leader, featured = false, href }: { leader: Leader; featured?: boolean; href?: string }) {
+export function LeaderCard({
+  locale,
+  leader,
+  featured = false,
+  href,
+}: {
+  locale: Locale;
+  leader: Leader;
+  featured?: boolean;
+  href?: string;
+}) {
+  const en = locale === "en";
   return (
     <article
       className={cn(
@@ -18,7 +30,8 @@ export function LeaderCard({ leader, featured = false, href }: { leader: Leader;
           aspect="aspect-[4/5]"
           rounded="rounded-none"
           className="border-0"
-          label="Photographie officielle à venir"
+          locale={locale}
+          label={en ? "Official photograph coming soon" : "Photographie officielle à venir"}
           sizes={featured ? "(min-width: 1024px) 384px, 100vw" : "(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw"}
         />
       </div>
@@ -33,9 +46,9 @@ export function LeaderCard({ leader, featured = false, href }: { leader: Leader;
           <Link
             href={href}
             className="mt-auto inline-flex items-center gap-2 pt-7 text-xs font-bold tracking-[0.1em] text-forest-700 uppercase hover:text-forest-900"
-            aria-label={`Voir le profil de ${leaderFullName(leader)}`}
+            aria-label={en ? `View the profile of ${leaderFullName(leader)}` : `Voir le profil de ${leaderFullName(leader)}`}
           >
-            Voir le profil
+            {en ? "View profile" : "Voir le profil"}
             <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         )}

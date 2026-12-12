@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Camera } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { MediaImage } from "@/content/media";
+import type { Locale } from "@/i18n/config";
 
 /**
  * Emplacement photographique.
@@ -11,7 +12,8 @@ import type { MediaImage } from "@/content/media";
  */
 export function PhotoSlot({
   image,
-  label = "Photographie officielle à venir",
+  locale = "fr",
+  label = locale === "en" ? "Official photograph coming soon" : "Photographie officielle à venir",
   caption,
   aspect = "aspect-[4/3]",
   sizes = "(min-width: 1024px) 50vw, 100vw",
@@ -21,6 +23,7 @@ export function PhotoSlot({
   rounded = "rounded-sm",
 }: {
   image?: MediaImage | null;
+  locale?: Locale;
   label?: string;
   caption?: string;
   aspect?: string;

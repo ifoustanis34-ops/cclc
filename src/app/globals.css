@@ -168,3 +168,32 @@
     animation: none !important;
   }
 }
+
+/* Bandeau des partenaires : défilement continu de gauche à droite.
+   La piste contient deux copies identiques ; elle se déplace de -50 % à 0 pour une boucle sans saut. */
+@keyframes partners-marquee {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.partners-track {
+  animation: partners-marquee var(--marquee-duration, 48s) linear infinite;
+}
+.partners-marquee:hover .partners-track,
+.partners-marquee:focus-within .partners-track {
+  animation-play-state: paused;
+}
+.partners-mask {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .partners-track {
+    animation: none;
+  }
+  .partners-marquee {
+    overflow-x: auto;
+  }
+}
