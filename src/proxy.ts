@@ -24,14 +24,39 @@ export function proxy(request: NextRequest) {
   if (pathname === "/en" || pathname.startsWith("/en/")) return NextResponse.next();
 
   if (pathname === "/fr" || pathname.startsWith("/fr/")) {
-    const url = request.nextUrl.clone();
-    url.pathname = pathname.slice(3) || "/";
-    return NextResponse.redirect(url, 301);
+    return NextResponse.redirect(new URL((pathname.slice(3) || "/") + search, publicOrigin(request)), 301);
   }
 
-  const url = request.nextUrl.clone();
-  url.pathname = `/fr${pathname === "/" ? "" : pathname}`;
-  return NextResponse.rewrite(url);
+  return NextResponse.rewrite(internalUrl(request, `/fr${pathname === "/" ? "" : pathname}${search}`));
+}
+
+/** Origine publique pour les redirections : domaine officiel, sinon l'hôte demandé par le visiteur. */
+function publicOrigin(request: NextRequest): string {
+  if (canonical) return canonical.origin;
+  const host = request.headers.get("x-forwarded-host") ?? request.headers.get("host");
+  if (!host) return request.nextUrl.origin;
+  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() || request.nextUrl.protocol.replace(":", "");
+  return `${proto}://${host}`;
+}
+
+/**
+ * URL de réécriture INTERNE.
+ * Next.js ne traite une réécriture comme interne que si son origine est identique à celle qu'il
+ * reconstruit pour la requête : protocole déduit de X-Forwarded-Proto + hôte et port d'écoute
+ * (`next start -H 127.0.0.1 -p 3030` en production). Or `request.nextUrl` remplace 127.0.0.1 par
+ * « localhost » : derrière nginx, l'origine ne correspondait plus et Next.js tentait une requête
+ * externe vers https://localhost:3030 (erreur 500). On repart donc de l'adresse d'écoute réelle.
+ */
+function internalUrl(request: NextRequest, path: string): URL {
+  const listen = process.env.__NEXT_PRIVATE_ORIGIN;
+  if (!listen) {
+    const url = request.nextUrl.clone();
+    const target = new URL(path, url.origin);
+    return target;
+  }
+  const base = new URL(listen);
+  base.protocol = request.headers.get("x-forwarded-proto")?.includes("https") ? "https:" : "http:";
+  return new URL(path, base.origin);
 }
 
 export const config = {

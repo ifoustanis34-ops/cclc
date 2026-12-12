@@ -44,6 +44,9 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // La réécriture interne du proxy (/x → /fr/x) cible l'adresse d'écoute réelle (127.0.0.1 en production,
+  // derrière nginx) : on empêche Next.js de la renormaliser en « localhost », ce qui la rendrait externe.
+  skipProxyUrlNormalize: true,
   // Racine explicite : évite la détection d'un package-lock.json parent.
   turbopack: { root: path.resolve(".") },
   outputFileTracingRoot: path.resolve("."),
