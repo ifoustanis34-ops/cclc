@@ -9,7 +9,7 @@ import { RelatedLinks } from "@/components/ui/RelatedLinks";
 import { CtaBand } from "@/components/home/CtaBand";
 import { VideoPlayer } from "@/components/media/VideoPlayer";
 import { ZoomableFigure } from "@/components/media/ZoomableFigure";
-import { lagoonProjectName, masterPlan, projectVideo } from "@/content/institutional";
+import { citeDesAngesFilms, lagoonProjectName, masterPlan, projectVideo } from "@/content/institutional";
 import { getLinks } from "@/content/links";
 import { localePath, type Localized } from "@/i18n/config";
 import { resolveLocale, type LangParams } from "@/i18n/page";
@@ -22,6 +22,7 @@ const copy: Localized<{
   hero: { eyebrow: string; title: string; intro: string; crumb: string };
   vision: { eyebrow: string; title: string; text: string; mission: string; missionText: string };
   film: { eyebrow: string; title: string; intro: string; subtitle: string };
+  cite: { eyebrow: string; title: string; intro: string; note: string };
   plan: { eyebrow: string; title: string; intro: string };
   objectives: { eyebrow: string; title: string; items: { title: string; text: string }[] };
   notice: string;
@@ -47,6 +48,12 @@ const copy: Localized<{
       title: "Le projet en mouvement",
       intro: "Une minute pour découvrir l’ambition et la portée du projet : lagon central, villas, équipements et cadre de vie.",
       subtitle: "Présentation du projet par Cameroun Construction Logistique & Consulting S.A.",
+    },
+    cite: {
+      eyebrow: "Films de projet",
+      title: "La Cité des Anges",
+      intro: "Complexe hôtelier, villas super luxe, supermarché et restaurant : découvrez en vidéo les espaces imaginés pour La Cité des Anges.",
+      note: "Vidéos de présentation (perspectives animées) fournies par CCLC S.A. Elles illustrent un projet en conception et ne représentent pas des constructions achevées.",
     },
     plan: {
       eyebrow: "Plan de masse",
@@ -90,6 +97,12 @@ const copy: Localized<{
       intro: "One minute to discover the ambition and scope of the project: central lagoon, villas, facilities and living environment.",
       subtitle: "Project presentation by Cameroun Construction Logistique & Consulting S.A.",
     },
+    cite: {
+      eyebrow: "Project films",
+      title: "La Cité des Anges",
+      intro: "Hotel complex, super-luxury villas, supermarket and restaurant: discover on video the spaces designed for La Cité des Anges.",
+      note: "Presentation videos (animated renderings) provided by CCLC S.A. They illustrate a project at the design stage and do not show completed buildings. The films are in French.",
+    },
     plan: {
       eyebrow: "Master plan",
       title: "The plan of the project to be built",
@@ -132,9 +145,20 @@ export default async function VisionPage({ params }: LangParams) {
     publisher: { "@type": "Organization", name: site.legalName },
   };
 
+  const films = citeDesAngesFilms.map((f) => ({
+    "@type": "VideoObject",
+    name: f.title[locale],
+    description: t.cite.intro,
+    thumbnailUrl: `${site.url}${f.poster.src}`,
+    contentUrl: `${site.url}${f.src}`,
+    uploadDate: "2026-12-13",
+    duration: `PT${f.durationSeconds}S`,
+    publisher: { "@type": "Organization", name: site.legalName },
+  }));
+
   return (
     <>
-      <JsonLd data={webPageJsonLd("vision", locale, { mainEntity: video })} />
+      <JsonLd data={webPageJsonLd("vision", locale, { mainEntity: video, video: [video, ...films] })} />
       <PageHero
         locale={locale}
         eyebrow={t.hero.eyebrow}
@@ -183,6 +207,36 @@ export default async function VisionPage({ params }: LangParams) {
               locale={locale}
             />
           </Reveal>
+        </Container>
+      </section>
+
+      {/* La Cité des Anges — films */}
+      <section
+        id="cite-des-anges"
+        aria-labelledby="cite-title"
+        className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/5 bg-forest-950 pb-20 text-white sm:pb-24 lg:pb-28"
+      >
+        <div aria-hidden className="blueprint-grid absolute inset-0 -z-10 opacity-40" />
+        <Container>
+          <Reveal className="flex flex-col gap-4 pt-16 lg:flex-row lg:items-end lg:justify-between lg:pt-20">
+            <SectionHeading dark eyebrow={t.cite.eyebrow} title={<span id="cite-title">{t.cite.title}</span>} intro={t.cite.intro} />
+          </Reveal>
+          <RevealGroup className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {citeDesAngesFilms.map((f) => (
+              <RevealItem key={f.id}>
+                <VideoPlayer
+                  src={f.src}
+                  poster={f.poster}
+                  title={f.title[locale]}
+                  duration={`${Math.floor(f.durationSeconds / 60)} min ${String(f.durationSeconds % 60).padStart(2, "0")}`}
+                  endAt={f.endAt}
+                  locale={locale}
+                  compact
+                />
+              </RevealItem>
+            ))}
+          </RevealGroup>
+          <p className="mt-8 max-w-3xl text-xs leading-relaxed text-white/50">{t.cite.note}</p>
         </Container>
       </section>
 

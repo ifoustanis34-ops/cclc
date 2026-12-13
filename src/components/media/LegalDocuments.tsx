@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { Download, Eye, FileText, ShieldCheck } from "lucide-react";
+import { Eye, FileText, ShieldCheck } from "lucide-react";
 import { Lightbox } from "./Lightbox";
 import type { LegalDocument } from "@/content/institutional";
 import { intlLocale, type Locale } from "@/i18n/config";
@@ -12,7 +12,7 @@ const fmt = (iso: string, locale: Locale) =>
     new Date(`${iso}T00:00:00Z`),
   );
 
-/** Cartes de documents légaux : aperçu, consultation plein écran (zoom) et téléchargement du PDF. */
+/** Cartes de documents légaux : aperçu, consultation plein écran (zoom) et ouverture du PDF. */
 export function LegalDocuments({ documents, locale }: { documents: LegalDocument[]; locale: Locale }) {
   const en = locale === "en";
   const [active, setActive] = useState<{ doc: number; page: number } | null>(null);
@@ -79,20 +79,12 @@ export function LegalDocuments({ documents, locale }: { documents: LegalDocument
                 </button>
                 <a
                   href={d.file}
-                  download
-                  className="inline-flex items-center gap-2 rounded-sm border border-forest-700/25 px-4 py-2.5 text-[0.6875rem] font-bold tracking-[0.1em] text-forest-800 uppercase transition-colors hover:border-forest-700 hover:bg-forest-50"
-                >
-                  <Download aria-hidden className="size-4" />
-                  PDF · {d.sizeKb} {en ? "KB" : "Ko"}
-                </a>
-                <a
-                  href={d.file}
                   target="_blank"
                   rel="noopener"
                   className="inline-flex items-center gap-2 px-2 py-2.5 text-[0.6875rem] font-bold tracking-[0.1em] text-forest-700 uppercase underline-offset-4 hover:underline"
                 >
                   <FileText aria-hidden className="size-4" />
-                  {en ? "Open" : "Ouvrir"}
+                  {en ? "Open the PDF" : "Ouvrir le PDF"}
                 </a>
               </div>
             </div>

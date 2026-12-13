@@ -16,6 +16,8 @@ export function VideoPlayer({
   subtitle,
   duration,
   locale,
+  endAt,
+  compact = false,
 }: {
   src: string;
   poster: StaticImageData;
@@ -23,6 +25,10 @@ export function VideoPlayer({
   subtitle?: string;
   duration: string;
   locale: Locale;
+  /** Arrête la lecture à cette seconde (fin du contenu utile). */
+  endAt?: number;
+  /** Variante pour grille (titre plus petit). */
+  compact?: boolean;
 }) {
   const [started, setStarted] = useState(false);
   const ref = useRef<HTMLVideoElement>(null);
@@ -33,13 +39,26 @@ export function VideoPlayer({
       {started ? (
         <video
           ref={ref}
-          src={src}
+          src={endAt ? `${src}#t=0,${endAt}` : src}
           poster={poster.src}
+          onTimeUpdate={
+            endAt
+              ? (e) => {
+                  const v = e.currentTarget;
+                  if (v.currentTime >= endAt) {
+                    v.pause();
+                    v.currentTime = endAt;
+                  }
+                }
+              : undefined
+          }
           controls
           autoPlay
           playsInline
           preload="metadata"
-          controlsList="nodownload"
+          controlsList="nodownload noplaybackrate"
+          disablePictureInPicture
+          onContextMenu={(e) => e.preventDefault()}
           className="absolute inset-0 size-full bg-black object-contain"
           aria-label={title}
         >
@@ -52,21 +71,21 @@ export function VideoPlayer({
           className="group absolute inset-0 block size-full text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-gold-400"
           aria-label={`${en ? "Play the video" : "Lire la vidéo"} — ${title} (${duration})`}
         >
-          <Image src={poster} alt="" fill placeholder="blur" sizes="(min-width: 1280px) 1200px, 100vw" className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]" />
+          <Image src={poster} alt="" fill placeholder="blur" sizes={compact ? "(min-width: 1024px) 33vw, 100vw" : "(min-width: 1280px) 1200px, 100vw"} className="object-cover transition-transform duration-[1600ms] ease-out group-hover:scale-[1.03]" />
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/35 to-forest-950/20" />
           <span className="absolute inset-0 flex items-center justify-center">
-            <span className="relative flex size-20 items-center justify-center rounded-full bg-white text-forest-900 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:size-24">
+            <span className={compact ? "relative flex size-14 items-center justify-center rounded-full bg-white text-forest-900 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:size-16" : "relative flex size-20 items-center justify-center rounded-full bg-white text-forest-900 shadow-2xl transition-transform duration-300 group-hover:scale-110 sm:size-24"}>
               <span aria-hidden className="absolute inset-0 animate-ping rounded-full bg-white/30 [animation-duration:2.4s]" />
-              <Play aria-hidden className="relative ml-1 size-8 fill-current sm:size-9" />
+              <Play aria-hidden className={compact ? "relative ml-1 size-6 fill-current" : "relative ml-1 size-8 fill-current sm:size-9"} />
             </span>
           </span>
-          <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+          <span className={compact ? "absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 sm:p-5" : "absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-8"}>
             <span>
               <span className="block text-[0.625rem] font-bold tracking-[0.18em] text-gold-400 uppercase sm:text-[0.6875rem]">
                 {en ? "Project film" : "Film de présentation"}
               </span>
-              <span className="mt-1 block font-display text-lg font-bold text-white sm:text-2xl">{title}</span>
-              {subtitle && <span className="mt-1 hidden text-sm text-white/70 sm:block">{subtitle}</span>}
+              <span className={compact ? "mt-1 block font-display text-base leading-snug font-bold text-white sm:text-lg" : "mt-1 block font-display text-lg font-bold text-white sm:text-2xl"}>{title}</span>
+              {subtitle && !compact && <span className="mt-1 hidden text-sm text-white/70 sm:block">{subtitle}</span>}
             </span>
             <span className="text-xs font-semibold text-white/70 tabular-nums">{duration}</span>
           </span>

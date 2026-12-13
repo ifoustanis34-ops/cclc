@@ -68,7 +68,7 @@ const texts: Localized<Record<LinkKey, { label: string; text: string }>> = {
     architecture: { label: "Architecture et conception technique", text: "Le référentiel architectural : typologies de villas et équipements." },
     realisations: { label: "Nos réalisations", text: "Maisons construites, design d’intérieur et aménagements extérieurs." },
     partners: { label: "Nos partenaires institutionnels et stratégiques", text: "Partenaires institutionnels, industriels et financiers de CCLC S.A." },
-    legalDocs: { label: "Documents légaux et institutionnels", text: "RCCM, NIU et attestations fiscales, téléchargeables en PDF." },
+    legalDocs: { label: "Documents légaux et institutionnels", text: "RCCM, NIU et attestations fiscales, consultables en PDF." },
   },
   en: {
     project: { label: "The 100,000-home project in Cameroon", text: "Origins, ambition and deployment of the programme, notably in Yaoundé." },
@@ -92,7 +92,7 @@ const texts: Localized<Record<LinkKey, { label: string; text: string }>> = {
     architecture: { label: "Architecture and technical design", text: "The architectural reference: villa types and facilities." },
     realisations: { label: "Our work", text: "Houses built, interior design and landscaping." },
     partners: { label: "Our institutional and strategic partners", text: "Institutional, industrial and financial partners of CCLC S.A." },
-    legalDocs: { label: "Legal and institutional documents", text: "RCCM, NIU and tax certificates, downloadable as PDF." },
+    legalDocs: { label: "Legal and institutional documents", text: "RCCM, NIU and tax certificates, viewable as PDF." },
   },
 };
 

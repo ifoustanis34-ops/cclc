@@ -185,17 +185,17 @@ export const pageSeo = {
     path: "/vision-et-objectifs",
     title: "Vision et objectifs | Ossoungou Lagoon – CCLC S.A.",
     description:
-      "La vision de CCLC S.A. en images : film de présentation et plan de masse du projet Ossoungou Lagoon Residences & Resort au Cameroun.",
+      "La vision de CCLC S.A. en images : films des projets Ossoungou Lagoon et La Cité des Anges, plan de masse et objectifs au Cameroun.",
     intent: "Vision et projet : « vision CCLC », « Ossoungou Lagoon », « projet immobilier Cameroun vidéo ».",
-    keywords: ["Vision CCLC S.A.", "Ossoungou Lagoon Residences & Resort", "Projet immobilier Cameroun", "Plan de masse"],
+    keywords: ["Vision CCLC S.A.", "Ossoungou Lagoon Residences & Resort", "La Cité des Anges", "Projet immobilier Cameroun", "Plan de masse"],
     schemaType: "WebPage",
-    updated: "2026-12-12",
+    updated: "2026-12-13",
     priority: 0.8,
     changeFrequency: "monthly",
     en: {
       title: "Vision and Objectives | Ossoungou Lagoon – CCLC S.A.",
       description:
-        "CCLC S.A.’s vision in pictures: presentation film and master plan of the Ossoungou Lagoon Residences & Resort project in Cameroon.",
+        "CCLC S.A.’s vision in pictures: films of the Ossoungou Lagoon and La Cité des Anges projects, master plan and objectives in Cameroon.",
       keywords: ["CCLC vision", "Ossoungou Lagoon Residences & Resort", "Real estate project Cameroon"],
     },
   },
@@ -257,17 +257,17 @@ export const pageSeo = {
     path: "/documents-legaux",
     title: "Documents légaux et institutionnels | CCLC S.A.",
     description:
-      "RCCM RC/YAO/2025/B/792, NIU M032517683599U, attestations fiscales : les justificatifs légaux de CCLC S.A., consultables et téléchargeables en PDF.",
+      "RCCM RC/YAO/2025/B/792, NIU M032517683599U, attestations fiscales : les justificatifs légaux de CCLC S.A., consultables en PDF.",
     intent: "Vérification : « CCLC RCCM », « CCLC NIU », « CCLC légal », « CCLC SA arnaque ? » (preuves officielles).",
     keywords: ["CCLC RCCM", "CCLC NIU", "Documents légaux CCLC S.A.", "Attestation de conformité fiscale"],
     schemaType: "CollectionPage",
-    updated: "2026-12-12",
+    updated: "2026-12-13",
     priority: 0.7,
     changeFrequency: "yearly",
     en: {
       title: "Legal and Institutional Documents | CCLC S.A.",
       description:
-        "RCCM RC/YAO/2025/B/792, NIU M032517683599U, tax certificates: the legal documents of CCLC S.A., viewable and downloadable as PDF.",
+        "RCCM RC/YAO/2025/B/792, NIU M032517683599U, tax certificates: the legal documents of CCLC S.A., viewable as PDF.",
       keywords: ["CCLC RCCM", "CCLC NIU", "CCLC S.A. legal documents"],
     },
   },

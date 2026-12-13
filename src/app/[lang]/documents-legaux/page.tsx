@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Download, FileCheck2, Landmark, ShieldCheck } from "lucide-react";
+import { FileCheck2, FileText, Landmark, ShieldCheck } from "lucide-react";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { Container, JsonLd, Notice, Section, SectionHeading } from "@/components/ui/primitives";
 import { PageHero } from "@/components/ui/PageHero";
@@ -51,14 +51,14 @@ const copy: Localized<{
     },
     docs: {
       eyebrow: "Justificatifs officiels",
-      title: "Consulter et télécharger les documents",
+      title: "Consulter les documents",
       intro:
-        "Chaque document peut être consulté en grand format, avec zoom, ou téléchargé au format PDF. Les pages sont reproduites à l’identique, sans aucune modification.",
+        "Chaque document peut être consulté en grand format, avec zoom, ou ouvert au format PDF. Les pages sont reproduites à l’identique, sans aucune modification.",
     },
     dossier: {
       title: "Dossier légal complet",
       text: "L’ensemble des justificatifs réunis en un seul fichier PDF.",
-      button: "Télécharger le dossier",
+      button: "Ouvrir le dossier",
     },
     pillars: [
       { title: "Existence légale", text: "Immatriculation au Registre du Commerce et du Crédit Mobilier de Yaoundé." },
@@ -93,14 +93,14 @@ const copy: Localized<{
     },
     docs: {
       eyebrow: "Official documents",
-      title: "View and download the documents",
+      title: "View the documents",
       intro:
-        "Each document can be viewed full size with zoom, or downloaded as a PDF. Pages are reproduced exactly as issued, without any modification.",
+        "Each document can be viewed full size with zoom, or opened as a PDF. Pages are reproduced exactly as issued, without any modification.",
     },
     dossier: {
       title: "Complete legal file",
       text: "All supporting documents in a single PDF file.",
-      button: "Download the file",
+      button: "Open the file",
     },
     pillars: [
       { title: "Legal existence", text: "Registration with the Trade and Personal Property Credit Register in Yaoundé." },
@@ -194,11 +194,12 @@ export default async function LegalDocumentsPage({ params }: LangParams) {
             <Reveal delay={0.1} className="shrink-0">
               <a
                 href={legalDossier.file}
-                download
+                target="_blank"
+                rel="noopener"
                 className="group flex items-center gap-4 rounded-sm bg-forest-900 p-5 text-white transition-colors hover:bg-forest-800"
               >
                 <span className="flex size-11 items-center justify-center rounded-full bg-gold-400 text-forest-950">
-                  <Download aria-hidden className="size-5" />
+                  <FileText aria-hidden className="size-5" />
                 </span>
                 <span>
                   <span className="block text-sm font-bold">{t.dossier.title}</span>

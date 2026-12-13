@@ -29,6 +29,9 @@ import realPiscine2 from "../../public/images/realisations/amenagement-exterieur
 
 /* Architecture, vision, documents */
 import archiReferentiel from "../../public/images/architecture/referentiel-architectural-typologies.png";
+import posterSupermarche from "../../public/images/vision/cite-des-anges-supermarche-restaurant.jpg";
+import posterHotel from "../../public/images/vision/cite-des-anges-complexe-hotelier.jpg";
+import posterVillas from "../../public/images/vision/cite-des-anges-villas-super-luxe.jpg";
 import planDeMasse from "../../public/images/vision/plan-de-masse-projet.jpg";
 import meet1 from "../../public/images/financement/rencontre-bailleurs-de-fonds-01.jpg";
 import meet2 from "../../public/images/financement/rencontre-bailleurs-de-fonds-02.jpg";
@@ -267,6 +270,45 @@ export const projectVideo = {
   durationSeconds: 65,
   poster: planDeMasse,
 };
+
+/**
+ * Films « La Cité des Anges » (dossier « objectif »). Titres repris des incrustations des vidéos.
+ * `endAt` : la vidéo du supermarché contient environ 3 minutes d'écran noir après 1 min 56 ;
+ * la lecture est arrêtée à la fin du contenu.
+ */
+export type ProjectFilm = {
+  id: string;
+  src: string;
+  poster: StaticImageData;
+  title: Localized<string>;
+  durationSeconds: number;
+  endAt?: number;
+};
+
+export const citeDesAngesFilms: ProjectFilm[] = [
+  {
+    id: "complexe-hotelier",
+    src: "/videos/cite-des-anges-complexe-hotelier.mp4",
+    poster: posterHotel,
+    title: { fr: "La Cité des Anges — Complexe hôtelier", en: "La Cité des Anges — Hotel complex" },
+    durationSeconds: 145,
+  },
+  {
+    id: "villas-super-luxe",
+    src: "/videos/cite-des-anges-villas-super-luxe.mp4",
+    poster: posterVillas,
+    title: { fr: "La Cité des Anges — Villas super luxe", en: "La Cité des Anges — Super-luxury villas" },
+    durationSeconds: 144,
+  },
+  {
+    id: "supermarche-restaurant",
+    src: "/videos/cite-des-anges-supermarche-restaurant.mp4",
+    poster: posterSupermarche,
+    title: { fr: "La Cité des Anges — Supermarché et restaurant", en: "La Cité des Anges — Supermarket and restaurant" },
+    durationSeconds: 116,
+    endAt: 116,
+  },
+];
 
 export const masterPlan: Localized<ViewerImage> = {
   fr: {
