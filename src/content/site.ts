@@ -49,7 +49,7 @@ export const site = {
       } as Localized<string>,
     },
     /** Adresse indiquée dans la présentation générale de CCLC S.A. */
-    email: "cclc3256@gmail.com" as string | null,
+    email: "executiveoffice@cclcsa.com" as string | null,
     /** Non communiqués à ce jour — ne pas inventer. */
     landline: null as string | null,
     address: null as string | null,
